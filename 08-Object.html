@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Objects</title>
+</head>
+<body>
+  <script>
+//OBJECTS:- An object groups multiple values together.Object let us group multiple value together. and let use use multiple value together.*\\
+
+const product = {
+  name : 'Plane T-shirt',//properties
+  price : 1000 //properties
+};
+console.log(typeof product);
+console.log(product.name);
+console.log(product.price);
+
+
+product.name = 'Plane T-Shirt';
+console.log(product);
+
+product.newProperty = false;
+console.log(product);
+
+delete product.newProperty;
+console.log(product);
+
+
+
+  const product2 ={
+    name: 'T-shirt',
+    ['delivery-time']: '2 days' ,//big bracket is optional.
+    rating:{
+      stars: 4.5,
+      count: 69    //this is called as nested object. or an object inside an object. 
+      //we can use nested object to make our value more organized.
+    },
+    fun: function functionA(){
+      console.log('function inside the object');//this says the function inside the object.this works because a function is actually just another type of value in javascript.
+    }
+  };
+  console.log(product2);
+  console.log(product2.name);
+  console.log(product2['name']);
+   console.log(product2['delivery-time']);//this error because in javascript - indicate mathematical of you are going to do some calculation.so in order tp use a property like this we have to use bracket notation.
+
+   console.log(product2.rating.count);
+   product2.fun();
+   //console.log is actually a method  console is an object provided by javascript and log is a function that is saved inside the console object.
+
+   //Math.random()=>here Math is also an object and random is a function saved inside the math object so we call math.random a method as well.
+
+   //Built-in Object:- The console object and the math object are known as built in object.They are built in to the language they are provided by the language.
+
+   //there are 2 More Built-in Objects:- they are (1)JSON(Javascript Object Notation) it have a syntax,it is similar to javascript object but has less features ,JSON dose not support single quotes('').it only support double quotes("").Another difference JSON does not support function.
+
+   //json is basically a syntax that's similar to a javascript object syntax. but with less feature.
+   
+   //why would we use Json syntax instead of a javascript object syntax :-
+   //because a javascript object only makes sense in javascript. on the other hand JSON Syntax only understood by almost all the programming language.so JSON syntax is more universal.
+   
+   // (2)localStorage
+
+   console.log(typeof console.log);
+  console.log(JSON.stringify(product2));
+   console.log (typeof JSON.stringify(product2));
+
+   const jsonString = JSON.stringify(product2);
+   console.log(JSON.parse(jsonString));
+   //variable are temporary :- if we refresh/close the page, all the variables are deleted.*
+  </script>
+</body>
+</html>

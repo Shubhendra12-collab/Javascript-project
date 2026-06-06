@@ -31,20 +31,20 @@
         //console.log(computerMove);
 
         let result = '';
+
+
           if (playerMove === 'ROCK'){
-      if (computerMove === 'SCISSORS'){
-        result = 'You win!';
-      } else if (computerMove === 'PAPER'){
-        result = 'You lose!';
-      } else {
-        result = 'Tie.';
-      }
-  }
-
-
+            if (computerMove === 'SCISSORS'){
+              result = 'You win!';
+            }else if (computerMove === 'PAPER'){
+              result = 'You lose!';
+            } else {
+              result = 'Tie.';
+             }
+          }
   alert(`You picked ${playerMove}. Computer picked ${computerMove}. ${result}`);
-">ROCK</button>
-
+">ROCK
+</button>
 
 
 <button onclick="
@@ -89,7 +89,15 @@
     computerMove = 'SCISSORS';
   }
 
-  let result = '';
+  //<button onclick="
+  // score.wins = 0;
+  // score.losses = 0;
+  // score.ties = 0;
+  // alert('Score reset!');
+  // ">
+    Reset Score</button>
+
+  <!-- let result = '';
 
  if (playerMove === 'PAPER'){
        result = 'You win!';
@@ -101,9 +109,37 @@
    }
 
   alert(`You picked ${playerMove}. Computer picked ${computerMove}. ${result}`);
- ">SCISSORS</button>
+ ">SCISSORS</button> -->
            
-        
+<br><br>
+
+<!-- RESET BUTTON -->
+<button onclick="
+score.wins = 0;
+score.losses = 0;
+score.ties = 0;
+alert('Score reset!');
+">
+Reset Score
+</button>
+
+
+<script>
+let score = {
+  wins: 0,
+  losses: 0,
+  ties: 0
+};
+</script>
+
+
+<script>
+let score = {
+  wins: 0,
+  losses: 0,
+  ties: 0
+};
+</script>
   <!-- //steps- when we click a button:-
   //1)Computer randomly selects a move
    //2)Compare the moves to get the result

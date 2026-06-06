@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rock Paper Scissors</title>
+</head>
+<body>
+
+  <h1>Rock Paper Scissors</h1>
+
+  <button onclick="playGame('rock')">Rock</button>
+  <button onclick="playGame('paper')">Paper</button>
+  <button onclick="playGame('scissors')">Scissors</button>
+
+  <button onclick="resetScore()">Reset Score</button>
+
+  <p id="result"></p>
+  <p id="score"></p>
+
+  <script>
+    //1.Load score from LocalStorage or initialize.
+    let score = JSON.parse(localStorage.getItem('score')) ||{
+   wins: 0,
+   losses: 0,
+   ties:0
+  };
+
+  //Initial call to show score on page load
+  console.log('---Game Loaded---');
+  updateScore();
+
+
+    function playGame(playerMove) {
+       const computerMove = pickComputerMove();
+      let result = '';
+
+      // Game logic
+      if (playerMove === 'rock') {
+        if (computerMove === 'rock') {
+          result = 'Tie.';
+        } else if (computerMove === 'paper') {
+          result = 'You lose.';
+        } else {
+          result = 'You win!';
+        }
+      } else if (playerMove === 'paper') {
+        if (computerMove === 'rock') {
+          result = 'You win!';
+        } else if (computerMove === 'paper') {
+          result = 'Tie.';
+        } else {
+          result = 'You lose.';
+        }
+      } else if (playerMove === 'scissors') {
+        if (computerMove === 'rock') {
+          result = 'You lose.';
+        } else if (computerMove === 'paper') {
+          result = 'You win!';
+        } else {
+          result = 'Tie.';
+        }
+      }
+
+       
+      // Update Score
+      if (result === 'You win!') {
+        score.wins++ ;
+      } else if (result === 'You lose.') {
+        score.losses++;
+      } else if(result === 'Tie.') {
+        score.ties++;
+      }
+
+      //Save to localStorage
+      localStorage.setItem('score', JSON.stringify(score));
+
+      //Show result on page
+      document.getElementById('result').innerText = `You picked ${playerMove}.
+      Computer picked ${computerMove}.
+      ${result}
+
+      Wins:${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`;
+
+      updateScore();
+
+    alert(`You pick ${playerMove}. Computer picked ${computerMove}. ${result} Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`);
+  }
+
+    //Call UpdateScore function
+    console.log(`You picked: ${playerMove}`);
+    console.log(`Computer picked: ${computerMove}`);
+    console.log(`Result:${result}`);
+    
+    updateScore();
+    console.log('---------------------------');
+     // Properly defined function
+    function updateScore() {
+      document.getElementById('score').innerText =
+      `Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`;
+    }
+
+    // ✅ Reset function using updateScore
+    function resetScore() {
+      score.wins = 0;
+      score.losses = 0;
+      score.ties = 0;
+
+      localStorage.setItem('score', JSON.stringify(score));
+
+    console.clear();
+    console.log('Score has been reset!');
+    updateScore();
+    }
+   
+
+
+    function pickComputerMove() {
+      const randomNumber = Math.random();
+      let computerMove = '';
+
+      if (randomNumber < 1/3) {
+        computerMove = 'rock';
+      } else if (randomNumber < 2/3) {
+        computerMove = 'paper';
+      } else {
+        computerMove = 'scissors';
+      }
+
+      return computerMove;
+    }
+  </script>
+
+</body>
+</html>
