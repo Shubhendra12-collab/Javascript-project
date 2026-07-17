@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arrays And Loops</title>
+</head>
+<body>
+  <script>
+    //we can access the value in the array and we can change the value inside  the array
+    //ARRAY:- It is the another type of values.It represents a list of values.
+    //[1] inside the big bracket the number is represents the position in the array 
+  const myArray =  [10, 20, 30,40];//so the fist value is the 10 is index 0 it is also called zero index array, the second value is 20 is index 2 and the 3rd value is 30 is index 3.
+
+  //inside array we can put any kind of value
+  console.log(myArray);
+
+  console.log(myArray[2]);//[2] it represent the value of array
+  myArray[0] = 99;
+  console.log(myArray[0]);
+
+  [1, 'HELLO' , false, { name: 'shoes' },[ 1, 2]]
+
+  console.log(typeof [1,2]);
+  console.log(Array.isArray([1,2]));
+
+  console.log(myArray.length);
+
+  myArray.push(1000);
+  console.log(myArray);
+
+  myArray.splice(0, 1);
+  console.log(myArray);
+
+  let i = 1;
+
+
+ while (i <=9 ) {
+  console.log(i);
+ }
+  </script>
+</body>
+</html>
